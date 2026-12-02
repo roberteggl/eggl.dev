@@ -76,8 +76,8 @@ const Privacy = () => {
 						Die Verarbeitung erfolgt auf Grundlage von Art.&nbsp;6 Abs.&nbsp;1
 						lit.&nbsp;b DSGVO (Anfragen mit Vertragsbezug), Art.&nbsp;6
 						Abs.&nbsp;1 lit.&nbsp;f DSGVO (berechtigtes Interesse an Betrieb,
-						Sicherheit und einer hilfreichen Portfolio-Darstellung) sowie, soweit
-						eine Einwilligung eingeholt wurde, Art.&nbsp;6 Abs.&nbsp;1
+						Sicherheit und einer hilfreichen Portfolio-Darstellung) sowie,
+						soweit eine Einwilligung eingeholt wurde, Art.&nbsp;6 Abs.&nbsp;1
 						lit.&nbsp;a DSGVO. Eine Einwilligung ist jederzeit widerrufbar.
 					</p>
 
