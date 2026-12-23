@@ -11,11 +11,7 @@ const FUZZY_TITLE_MIN = 0.42
 const FUZZY_KEYWORD_MIN = 0.55
 
 export type SearchGroup =
-	| 'pages'
-	| 'sections'
-	| 'projects'
-	| 'posts'
-	| 'actions'
+	'pages' | 'sections' | 'projects' | 'posts' | 'actions'
 
 export type SearchItem = {
 	id: string
