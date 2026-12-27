@@ -37,7 +37,7 @@ type ChatLine = {
 const GREETING: ChatLine = {
 	id: 'greeting',
 	role: 'agent',
-	text: 'Hey — I’m the **Eggl agent**. Happy to show you Robert’s projects, posts, GitHub activity, or how to reach him.'
+	text: 'Hey, I’m the **Eggl agent**. Happy to show you Robert’s projects, posts, GitHub activity, or how to reach him.'
 }
 
 const STARTER_PROMPTS = [
@@ -386,7 +386,7 @@ export default function AgentChatTeaser() {
 					...line,
 					text:
 						line.text.trim() ||
-						'Sorry — I couldn’t generate a reply. Try again in a moment.'
+						'Sorry, I couldn’t generate a reply. Try again in a moment.'
 				}))
 			}
 		} catch (error) {
