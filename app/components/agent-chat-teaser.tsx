@@ -67,6 +67,16 @@ const HISTORY_LIMIT = 12
 
 const panelEase = revealEase
 
+const COMPACT_PANEL_SIZE = {
+	width: 'min(calc(100vw - 2.5rem), 22rem)',
+	height: 'min(70dvh, 32rem)'
+} as const
+
+const EXPANDED_PANEL_SIZE = {
+	width: '33.333333vw',
+	height: '100dvh'
+} as const
+
 function parseNdjsonChunk(
 	buffer: string,
 	onEvent: (event: ChatClientEvent) => void
@@ -765,7 +775,12 @@ export default function AgentChatTeaser() {
 							role="dialog"
 							aria-modal={expanded}
 							aria-labelledby={`${panelId}-title`}
-							initial={{ opacity: 0, y: 18, scale: 0.97 }}
+							initial={{
+								opacity: 0,
+								y: 18,
+								scale: 0.97,
+								...COMPACT_PANEL_SIZE
+							}}
 							animate={
 								expanded
 									? {
@@ -773,16 +788,14 @@ export default function AgentChatTeaser() {
 											y: 0,
 											x: 0,
 											scale: 1,
-											width: '33.333333vw',
-											height: '100dvh'
+											...EXPANDED_PANEL_SIZE
 										}
 									: {
 											opacity: 1,
 											y: 0,
 											x: 0,
 											scale: 1,
-											width: 'min(calc(100vw - 2.5rem), 22rem)',
-											height: 'min(70dvh, 32rem)'
+											...COMPACT_PANEL_SIZE
 										}
 							}
 							exit={{ opacity: 0, y: 14, scale: 0.98 }}
@@ -790,8 +803,8 @@ export default function AgentChatTeaser() {
 							className={cn(
 								'pointer-events-auto',
 								expanded
-									? 'fixed inset-y-0 right-0 z-50 origin-right'
-									: 'origin-bottom-right'
+									? 'fixed inset-y-0 right-0 z-50 h-dvh w-[33.333333vw] origin-right'
+									: 'h-[min(70dvh,32rem)] w-[min(calc(100vw-2.5rem),22rem)] origin-bottom-right'
 							)}
 						>
 							{panelShell}
